@@ -13,8 +13,10 @@
     "url": "https://github.com/livetennisapi/logseq-live-tennis"
   },
   "scripts": {
+    "postinstall": "node scripts/patch-logseq-sdk.mjs",
     "dev": "vite build --watch",
     "build": "tsc --noEmit && vite build",
+    "check:dist": "node scripts/check-dist.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -25,7 +27,7 @@
     "main": "dist/index.html"
   },
   "dependencies": {
-    "@logseq/libs": "^0.0.17"
+    "@logseq/libs": "0.0.17"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
