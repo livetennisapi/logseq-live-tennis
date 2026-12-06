@@ -59,6 +59,7 @@ classic file graphs and the newer DB graphs.
 npm install
 npm test        # vitest unit tests (formatting + API client, mocked HTTP)
 npm run build   # tsc --noEmit && vite build → dist/
+npm run check:dist
 ```
 
 Load the unpacked plugin: Logseq → Settings → Advanced → Developer mode →
@@ -67,6 +68,18 @@ Plugins → *Load unpacked plugin* → select this folder (after a build).
 Releases are built by `.github/workflows/publish.yml`: pushing a tag builds
 the plugin and attaches `logseq-live-tennis.zip` (dist + package.json + icon +
 README + LICENSE) to the GitHub release.
+
+### Logseq SDK patch
+
+`npm ci` runs `scripts/patch-logseq-sdk.mjs` after installing the pinned
+`@logseq/libs@0.0.17`. The SDK bundles DOMPurify 2.3.8 in the plugin iframe.
+It loads the sanitizer at startup and discards the result. The patch removes
+that copy and its startup call. The Logseq desktop app's own sanitizer is
+unaffected.
+
+Remove the patch and its postinstall hook when `@logseq/libs` ships an iframe
+bundle without a sanitizer or with DOMPurify 3.5.1 or later. If an upgrade
+bundles the newer sanitizer, update the dist check to reject the old copy.
 
 ## Disclosure
 
