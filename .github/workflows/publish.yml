@@ -32,6 +32,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check distribution
+        run: npm run check:dist
+
       - name: Package
         run: |
           mkdir "$PLUGIN_NAME"
